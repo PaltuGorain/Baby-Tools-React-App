@@ -1,0 +1,62 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider          = "mysql"
+  url               = env("DATABASE_URL")
+  shadowDatabaseUrl = env("SHADOW_DATABASE_URL")
+}
+
+model Session {
+  id                  String    @id
+  shop                String
+  state               String
+  isOnline            Boolean   @default(false)
+  scope               String?
+  expires             DateTime?
+  accessToken         String
+  userId              BigInt?
+  firstName           String?
+  lastName            String?
+  email               String?
+  accountOwner        Boolean   @default(false)
+  locale              String?
+  collaborator        Boolean?  @default(false)
+  emailVerified       Boolean?  @default(false)
+  refreshToken        String?
+  refreshTokenExpires DateTime?
+}
+
+model LeaderboardEntry {
+  id         Int      @id @default(autoincrement())
+  parentName String
+  city       String
+  category   String
+  points     Int
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+}
+
+model BabyName {
+  id                               Int      @id @default(autoincrement())
+  nameId                           Int?     @unique
+  name                             String   @unique
+  gender                           String?
+  startingAlphabet                 String?
+  nameLength                       Int?
+  meaning                          String?  @db.Text
+  origin                           String?
+  religion                         String?
+  modernTraditionalClassification  String?
+  numerologyNumber                 Int?
+  alternateSpellings               String?  @db.Text
+  sourceMethod                     String?  @db.Text
+  dataQuality                      String?
+  reviewNotes                      String?  @db.Text
+  slug                             String?  @unique
+  slug2                            String?
+  slug3                            String?
+  createdAt                        DateTime @default(now())
+  updatedAt                        DateTime @updatedAt
+}
