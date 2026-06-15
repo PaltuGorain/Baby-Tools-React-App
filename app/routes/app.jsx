@@ -19,6 +19,7 @@ export default function App() {
         <s-link href="/app">Home</s-link>
         <s-link href="/app/leaderboard">Leaderboard</s-link>
         <s-link href="/app/babynamedashboard">Baby Name Generator</s-link>
+        <s-link href="/app/vaccineschedule">Vaccine Schedule</s-link>
       </s-app-nav>
       <Outlet />
     </AppProvider>

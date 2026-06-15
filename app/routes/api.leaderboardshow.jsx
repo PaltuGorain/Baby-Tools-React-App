@@ -3,7 +3,7 @@ import prisma from "../db.server";
 export async function loader({ request }) {
   const leaderboardData = await prisma.leaderboardEntry.findMany({
     orderBy: { createdAt: "desc" },
-    take: 2,
+    take: 7,
   });
 
   return new Response(JSON.stringify({
@@ -18,3 +18,6 @@ export async function loader({ request }) {
     },
   });
 }
+
+
+

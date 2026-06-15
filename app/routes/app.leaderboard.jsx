@@ -1,5 +1,5 @@
 
-import { data, useLoaderData } from "react-router";
+import { data, useLoaderData, Link } from "react-router";
 import prisma from "../db.server";
 
 export async function loader({ request }) {
@@ -111,29 +111,27 @@ export default function Leaderboard() {
 
       {/* Pagination */}
 
-     <nav className="mt-4">
-  <ul className="pagination justify-content-center">
+        <nav className="mt-4">
+              <ul className="pagination justify-content-center">
 
-    <li className={`page-item ${page === 1 ? "disabled" : ""}`}>
-      <a className="page-link" href={`?page=${page - 1}`}>
-        Previous
-      </a>
-    </li>
+                <li className={`page-item ${page === 1 ? "disabled" : ""}`}>
+                <Link className="page-link" to={`?page=${page - 1}`}>
+                    Previous
+                </Link>
+                </li>
 
-    <li className="page-item active">
-      <span className="page-link">
-        {page}
-      </span>
-    </li>
+                <li className="page-item active">
+                <span className="page-link">{page}</span>
+                </li>
 
-    <li className={`page-item ${page === totalPages ? "disabled" : ""}`}>
-      <a className="page-link" href={`?page=${page + 1}`}>
-        Next
-      </a>
-    </li>
+                <li className={`page-item ${page === totalPages ? "disabled" : ""}`}>
+                <Link className="page-link" to={`?page=${page + 1}`}>
+                    Next
+                </Link>
+                </li>
 
-  </ul>
-</nav>
+              </ul>
+            </nav>
 
     </div>
   );
